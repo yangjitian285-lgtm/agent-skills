@@ -1,0 +1,43 @@
+Material Notes 2.0.0 — 検索元と公式仕様
+確認日：2026-10-15
+
+Crossref REST API
+https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/
+https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/
+https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-filters/
+https://api.crossref.org/swagger-docs
+公開メタデータ検索。登録された学術雑誌論文を主対象とする。
+queryは厳密AND検索ではない。引用数はCrossrefに登録された引用関係の範囲。
+DOIやPDFのURLがあるだけで無料本文と判断しない。
+
+arXiv API
+https://info.arxiv.org/help/api/user-manual.html
+https://info.arxiv.org/help/api/tou.html
+Atom形式のプレプリント情報。利用時は要求間隔を設ける。
+年は初回投稿年。雑誌出版年や査読の確認を意味しない。
+DOIがある場合も、プレプリントと出版版が同じ内容である保証はしない。
+
+Europe PMC RESTful API
+https://europepmc.org/RestfulWebService
+https://europepmc.org/help
+生命科学・医学の文献。core結果のabstractTextを利用。
+fullTextUrlListに明示された無料閲覧リンクから本文公開の有無を示す。
+無料閲覧可能と再利用可能ライセンスを同一視しない。
+cursorMarkによる続き取得。HTTP200でもAPIエラー本文を検知する。
+
+任意の既存検索元：Semantic Scholar
+https://api.semanticscholar.org/api-docs/
+APIの利用制限が発生する場合がある。画面の標準3検索元とは別の互換用アダプター。
+
+日本語文献の外部検索
+CiNii Research：https://cir.nii.ac.jp/articles?q=
+J-STAGE：https://www.jstage.jst.go.jp/result/global/-char/ja?globalSearchKey=
+後ろに検索語をURLエンコードして指定し、公式サイトで検索するリンク。
+CiNiiのAPIはappidが必要なため、キー不要の本アプリでは無断の画面収集に置換しない。
+https://support.nii.ac.jp/ja/cir/r_opensearch
+https://www.jstage.jst.go.jp/static/pages/ToolsOfSearchArticlesPage/-char/en
+
+検索語と条件は選択した検索元へ送信する。自分のメモは送信しない。
+検索元の収録範囲・混雑・APIの変更により、検索できる文献は変わり得る。
+本文の一括ダウンロード、購読契約の代行、本文を読んだ自動要約は実装していない。
